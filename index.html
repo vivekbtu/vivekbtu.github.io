@@ -14,7 +14,7 @@
       (function () {
         try {
           var saved = localStorage.getItem("theme");
-          var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
           document.documentElement.dataset.theme = theme;
         } catch (error) {
           document.documentElement.dataset.theme = "dark";
@@ -72,7 +72,7 @@
               <li>React · Next.js · MERN</li>
             </ul>
             <p class="lede">
-              Full-stack AI engineer with <span class="years-label">3+ years</span> on React, Next.js, and the MERN stack. At Zetexa I ship passport eKYC and a product-trained chatbot.
+              <span class="years-label">3+ years</span> building with React, Next.js, and the MERN stack. At Zetexa I ship passport eKYC and a product-trained chatbot.
             </p>
             <div class="hero-actions">
               <a
@@ -198,7 +198,7 @@
               <p class="org">Remitbee Ind Pvt Ltd</p>
               <ul class="chips hits">
                 <li>Performance +25%</li>
-                <li>70+ issues in 3 months</li>
+                <li>70+ issues resolved</li>
               </ul>
               <ul>
                 <li>Built and maintained fintech web applications with Next.js and Node.js, integrating third-party APIs while working within Canadian financial regulations.</li>
@@ -218,7 +218,7 @@
             <article data-n="01">
               <h3>AI</h3>
               <ul class="chips">
-                <li>GenAI</li><li>Agentic AI</li><li>Embeddings</li><li>Word2Vec</li><li>Gemini</li><li>LangChain</li>
+                <li>GenAI</li><li>Agentic AI</li><li>Embeddings</li><li>Gemini</li><li>LangChain</li>
               </ul>
             </article>
             <article data-n="02">
@@ -242,7 +242,7 @@
             <article data-n="05">
               <h3>Product</h3>
               <ul class="chips">
-                <li>Razorpay</li><li>Git</li><li>GitHub</li><li>GitLab</li><li>Bitbucket</li><li>Jira</li>
+                <li>Razorpay</li><li>Git</li><li>Jira</li>
               </ul>
             </article>
           </div>
