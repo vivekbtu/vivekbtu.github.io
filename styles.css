@@ -128,18 +128,28 @@ a { color: inherit; }
 }
 
 .mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 42px;
-  height: 32px;
-  padding: 0 8px;
-  border-radius: 8px;
-  background: var(--cyan);
-  color: var(--ink);
-  font-size: 0.78rem;
-  letter-spacing: 0;
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  overflow: visible;
 }
+
+.mark .ring,
+.mark .link {
+  fill: none;
+  stroke: var(--cyan);
+}
+
+.mark .ring { stroke-width: 1.8; }
+
+.mark .link {
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.mark .dot { fill: var(--cyan); }
 
 .bar-end {
   margin-left: auto;
@@ -803,15 +813,28 @@ h2::after {
 }
 
 .foot {
+  position: relative;
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 18px 0 22px;
-  border-top: 2px solid var(--cyan);
   color: var(--muted);
 }
-.foot p { margin: 0; }
-.foot a { color: var(--text); text-decoration: none; }
+
+.foot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan) 18%, var(--cyan) 82%, transparent);
+  opacity: 0.7;
+}
+
+.foot .logo { color: var(--text); }
+.foot > a:last-child { color: var(--text); text-decoration: none; }
 
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 .field input:focus-visible,
