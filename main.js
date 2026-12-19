@@ -21,10 +21,12 @@ themeButton.addEventListener("click", () => {
 
 const button = document.querySelector(".menu");
 const nav = document.querySelector("#site-nav");
+const siteNav = document.querySelector(".nav");
 
 button.addEventListener("click", () => {
   const open = nav.classList.toggle("is-open");
   button.setAttribute("aria-expanded", String(open));
+  if (open) siteNav.classList.remove("is-hidden");
 });
 
 const sectionLinks = [...nav.querySelectorAll('a[href^="#"]')];
@@ -36,10 +38,32 @@ nav.querySelectorAll("a").forEach((link) => {
   });
 });
 
-const siteNav = document.querySelector(".nav");
+let lastScrollY = window.scrollY;
+let navIdleTimer = 0;
+
+function showNav() {
+  siteNav.classList.remove("is-hidden");
+}
+
+function updateNavOnScroll() {
+  const y = window.scrollY;
+  const delta = y - lastScrollY;
+  lastScrollY = y;
+  siteNav.classList.toggle("is-stuck", y > 8);
+
+  if (nav.classList.contains("is-open") || y < 24) {
+    showNav();
+  } else if (delta > 4) {
+    siteNav.classList.add("is-hidden");
+  } else if (delta < -2) {
+    showNav();
+  }
+
+  window.clearTimeout(navIdleTimer);
+  navIdleTimer = window.setTimeout(showNav, 180);
+}
 
 function markSection() {
-  siteNav.classList.toggle("is-stuck", window.scrollY > 8);
   let current = "";
   sectionLinks.forEach((link) => {
     const section = document.querySelector(link.getAttribute("href"));
@@ -51,8 +75,14 @@ function markSection() {
   });
 }
 
+function onScroll() {
+  updateNavOnScroll();
+  markSection();
+}
+
 markSection();
-document.addEventListener("scroll", markSection, { passive: true });
+siteNav.classList.toggle("is-stuck", window.scrollY > 8);
+document.addEventListener("scroll", onScroll, { passive: true });
 
 function monthIndex(value) {
   const [year, month] = value.split("-").map(Number);
