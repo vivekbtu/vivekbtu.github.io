@@ -863,11 +863,15 @@ h2::after {
     border-bottom: 1px solid var(--hairline);
   }
   .nav nav.is-open { display: flex; }
-  .hero { min-height: 0; padding: 48px 0 40px; }
+  .hero { min-height: 0; padding: 28px 0 32px; align-items: flex-start; }
+  .hero::before {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--bg) 62%, transparent) 0%, color-mix(in srgb, var(--bg) 46%, transparent) 46%, color-mix(in srgb, var(--bg) 16%, transparent) 74%, var(--bg) 100%);
+  }
   .hero-grid, .about-grid, .role, .skill-grid, .cards, .facts, .edu li, .contact, .contact-form { grid-template-columns: 1fr; }
   .skill-grid article,
   .card.featured { grid-column: auto; }
   .contact-form .full { grid-column: auto; }
   .facts { margin-top: 8px; }
-  .portrait, .photo { width: 200px; height: 200px; justify-self: start; }
+  .portrait, .photo { width: 200px; height: 200px; justify-self: center; margin-top: 28px; }
 }

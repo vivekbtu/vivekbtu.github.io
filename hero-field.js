@@ -38,10 +38,27 @@
   }
 
   function leftSpread(x) {
-    if (x < 0.3) return 0.44;
+    const wide = mobile() ? 0.22 : 0.44;
+    if (x < 0.3) return wide;
     const t = Math.min(1, Math.max(0, (x - 0.3) / 0.27));
     const ease = t * t * (3 - 2 * t);
-    return 0.44 * (1 - ease * 0.95);
+    return wide * (1 - ease * 0.95);
+  }
+
+  function mobile() {
+    return width < 900;
+  }
+
+  function screenPoint(along, across) {
+    if (!mobile()) return { x: along * width, y: across * height };
+    const nav = document.querySelector(".nav");
+    const navH = nav ? nav.getBoundingClientRect().height : 72;
+    const top = (navH + 4) / height;
+    const band = Math.max(0.78, 1 - top - 0.02);
+    return {
+      x: (0.5 + (across - 0.52) * 0.7) * width,
+      y: (top + (1 - along) * band) * height,
+    };
   }
 
   function resize() {
@@ -190,7 +207,8 @@
       const nearPinch = Math.max(0, (t - 0.28) / 0.3);
       const fade = 0.48 + t * 0.42 + nearPinch * 0.18;
       const bright = t > 0.46 && Math.abs(p.lane) < 0.28;
-      paintDot(x * width, y * height, p.s + nearPinch * 0.4, p.a * fade, palette, bright);
+      const point = screenPoint(x, y);
+      paintDot(point.x, point.y, p.s + nearPinch * 0.4, p.a * fade, palette, bright);
     }
 
     for (let s = 0; s < strands.length; s += 1) {
@@ -202,7 +220,10 @@
         const y = waveY(t, strand.lane, time, strand.phase, spread);
         const fade = 0.48 + env * 0.52;
         const bright = env > 0.45 && Math.abs(strand.lane) < 0.35;
-        paintDot(t * width + particle.jx, y * height + particle.jy, particle.s + env * 0.25, particle.a * fade, palette, bright);
+        const point = screenPoint(t, y);
+        const jx = mobile() ? particle.jy : particle.jx;
+        const jy = mobile() ? particle.jx : particle.jy;
+        paintDot(point.x + jx, point.y + jy, particle.s + env * 0.25, particle.a * fade, palette, bright);
       }
     }
   }
