@@ -78,11 +78,26 @@ a { color: inherit; }
   margin-inline: auto;
 }
 
+.masthead {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .nav {
   position: sticky;
   top: 0;
   z-index: 4;
-  background: var(--nav-bg);
+  background: color-mix(in srgb, var(--nav-bg) 58%, transparent);
   border-bottom: 1px solid var(--hairline);
   backdrop-filter: blur(16px);
   transition: box-shadow 0.2s ease;
@@ -214,10 +229,13 @@ a { color: inherit; }
 .btn-small { padding: 7px 12px; font-size: 0.75rem; }
 
 .hero {
+  position: relative;
+  z-index: 1;
+  min-height: min(86vh, 820px);
+  display: flex;
+  align-items: center;
   padding: 72px 0 64px;
-  background:
-    radial-gradient(700px 280px at 85% 0%, var(--glow), transparent 60%),
-    var(--bg);
+  background: transparent;
 }
 
 .hero-grid {
@@ -226,6 +244,19 @@ a { color: inherit; }
   gap: 40px;
   align-items: center;
 }
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--bg) 16%, transparent) 0%, transparent 32%),
+    linear-gradient(180deg, transparent 88%, var(--bg) 100%);
+}
+
+.hero-grid { position: relative; z-index: 1; }
 
 .kicker {
   margin: 0 0 8px;
@@ -832,6 +863,7 @@ h2::after {
     border-bottom: 1px solid var(--hairline);
   }
   .nav nav.is-open { display: flex; }
+  .hero { min-height: 0; padding: 48px 0 40px; }
   .hero-grid, .about-grid, .role, .skill-grid, .cards, .facts, .edu li, .contact, .contact-form { grid-template-columns: 1fr; }
   .skill-grid article,
   .card.featured { grid-column: auto; }
