@@ -287,8 +287,13 @@
 
   observer.observe(canvas);
   window.addEventListener("resize", resize);
+  const nav = document.querySelector(".nav");
   masthead.addEventListener("pointermove", setPointer);
   masthead.addEventListener("pointerleave", clearPointer);
+  if (nav) {
+    nav.addEventListener("pointermove", setPointer);
+    nav.addEventListener("pointerleave", clearPointer);
+  }
   motion.addEventListener("change", () => {
     if (motion.matches) {
       stop();
