@@ -49,15 +49,28 @@
     return width < 900;
   }
 
+  let mobileLayout = { top: 74, lensY: 420 };
+
+  function updateMobileLayout() {
+    const nav = document.querySelector(".nav");
+    const portrait = document.querySelector(".portrait");
+    const canvasRect = canvas.getBoundingClientRect();
+    const navH = nav ? nav.getBoundingClientRect().height : 72;
+    mobileLayout.top = navH + 2;
+    mobileLayout.lensY = height * 0.78;
+    if (portrait) {
+      const rect = portrait.getBoundingClientRect();
+      mobileLayout.lensY = rect.top - canvasRect.top + rect.height / 2;
+    }
+  }
+
   function screenPoint(along, across) {
     if (!mobile()) return { x: along * width, y: across * height };
-    const nav = document.querySelector(".nav");
-    const navH = nav ? nav.getBoundingClientRect().height : 72;
-    const top = (navH + 4) / height;
-    const band = Math.max(0.78, 1 - top - 0.02);
+    const top = mobileLayout.top;
+    const span = Math.max(180, mobileLayout.lensY - top);
     return {
-      x: (0.5 + (across - 0.52) * 0.7) * width,
-      y: (top + (1 - along) * band) * height,
+      x: (0.5 + (across - 0.52) * 1.42) * width,
+      y: top + along * (span / 0.78),
     };
   }
 
@@ -172,6 +185,7 @@
     const palette = theme();
     ctx.fillStyle = palette.bg;
     ctx.fillRect(0, 0, width, height);
+    if (mobile()) updateMobileLayout();
 
     pointer.x += (pointer.tx - pointer.x) * 0.18;
     pointer.y += (pointer.ty - pointer.y) * 0.18;
